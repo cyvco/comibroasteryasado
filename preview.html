@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Comi Broaster & Asado | Chía</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+:root{
+--amarillo:#ffe600;
+--naranja:#ff7b00;
+--negro:#090909;
+--gris:#171717;
+}
+
+body{
+background:var(--negro);
+color:white;
+overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+position:fixed;
+width:100%;
+top:0;
+left:0;
+z-index:999;
+background:rgba(0,0,0,.8);
+backdrop-filter:blur(10px);
+}
+
+.nav{
+max-width:1400px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 30px;
+}
+
+.logo{
+height:70px;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+margin-left:25px;
+font-weight:600;
+transition:.3s;
+}
+
+nav a:hover{
+color:var(--amarillo);
+}
+
+/* HERO */
+
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.75)),
+url("tabla-mixta.jpg");
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:30px;
+}
+
+.hero-content{
+max-width:900px;
+}
+
+.hero h1{
+font-size:5rem;
+line-height:1.1;
+color:var(--amarillo);
+margin-bottom:25px;
+}
+
+.hero p{
+font-size:1.3rem;
+margin-bottom:35px;
+}
+
+.btn{
+display:inline-block;
+padding:18px 35px;
+background:var(--naranja);
+color:white;
+text-decoration:none;
+border-radius:50px;
+font-weight:700;
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+}
+
+/* CATEGORIAS */
+
+.categorias{
+padding:100px 5%;
+}
+
+.section-title{
+text-align:center;
+font-size:3rem;
+margin-bottom:60px;
+color:var(--amarillo);
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+}
+
+.card{
+background:var(--gris);
+border-radius:25px;
+overflow:hidden;
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card img{
+width:100%;
+height:280px;
+object-fit:cover;
+}
+
+.card-content{
+padding:25px;
+}
+
+.card h3{
+font-size:1.7rem;
+margin-bottom:10px;
+}
+
+.card p{
+opacity:.8;
+margin-bottom:15px;
+}
+
+/* BANNER */
+
+.banner{
+padding:120px 5%;
+text-align:center;
+background:
+linear-gradient(45deg,#ff7b00,#ff5100);
+}
+
+.banner h2{
+font-size:3rem;
+max-width:900px;
+margin:auto;
+}
+
+/* PRODUCTO DESTACADO */
+
+.destacado{
+padding:100px 5%;
+}
+
+.destacado-wrap{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+align-items:center;
+}
+
+.destacado img{
+width:100%;
+border-radius:25px;
+}
+
+.destacado h2{
+font-size:3rem;
+color:var(--amarillo);
+margin-bottom:20px;
+}
+
+.destacado p{
+font-size:1.2rem;
+line-height:1.8;
+}
+
+/* GALERIA */
+
+.galeria{
+padding:100px 5%;
+}
+
+.galeria-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.galeria-grid img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:20px;
+transition:.4s;
+}
+
+.galeria-grid img:hover{
+transform:scale(1.05);
+}
+
+/* CONTACTO */
+
+.contacto{
+padding:120px 5%;
+text-align:center;
+}
+
+.contacto h2{
+font-size:3rem;
+color:var(--amarillo);
+margin-bottom:20px;
+}
+
+.contacto p{
+font-size:1.2rem;
+margin-bottom:15px;
+}
+
+.whatsapp{
+display:inline-block;
+margin-top:25px;
+padding:18px 35px;
+background:#25D366;
+color:white;
+text-decoration:none;
+font-weight:700;
+border-radius:50px;
+}
+
+/* FOOTER */
+
+footer{
+background:black;
+padding:30px;
+text-align:center;
+}
+
+/* BOTON FLOTANTE */
+
+.flotante{
+position:fixed;
+right:20px;
+bottom:20px;
+background:#25D366;
+width:70px;
+height:70px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:2rem;
+text-decoration:none;
+color:white;
+box-shadow:0 0 20px rgba(0,0,0,.4);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.hero h1{
+font-size:3rem;
+}
+
+.destacado-wrap{
+grid-template-columns:1fr;
+}
+
+nav{
+display:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="nav">
+
+<img src="logo.png" class="logo">
+
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#menu">Menú</a>
+<a href="#especial">Especial</a>
+<a href="#galeria">Galería</a>
+<a href="#contacto">Contacto</a>
+</nav>
+
+</div>
+
+</header>
+
+<section class="hero" id="inicio">
+
+<div class="hero-content">
+
+<h1>Comi Broaster & Asado</h1>
+
+<p>
+Pollo Asado, Broaster, Carnes y Tablas Mixtas.
+El sabor que reúne a la familia en Chía.
+</p>
+
+<a href="#menu" class="btn">
+Ver Menú
+</a>
+
+</div>
+
+</section>
+
+<section class="categorias" id="menu">
+
+<h2 class="section-title">Nuestro Menú</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<img src="pollo-asado.jpg">
+
+<div class="card-content">
+
+<h3>Pollo Asado</h3>
+
+<p>
+Acompañado con papa criolla y arepa.
+</p>
+
+<a href="#" class="btn">
+Ordenar
+</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="broaster.jpg">
+
+<div class="card-content">
+
+<h3>Pollo Broaster</h3>
+
+<p>
+Crujiente por fuera y jugoso por dentro.
+</p>
+
+<a href="#" class="btn">
+Ordenar
+</a>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="carnes.jpg">
+
+<div class="card-content">
+
+<h3>Carnes a la Parrilla</h3>
+
+<p>
+Cortes seleccionados preparados al carbón.
+</p>
+
+<a href="#" class="btn">
+Ordenar
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="banner">
+
+<h2>
+Más de una década sirviendo sabor y tradición en Chía
+</h2>
+
+</section>
+
+<section class="destacado" id="especial">
+
+<div class="destacado-wrap">
+
+<img src="tabla-mixta.jpg">
+
+<div>
+
+<h2>Tabla Mixta Especial</h2>
+
+<p>
+Nuestra especialidad para compartir.
+Incluye pollo asado, carnes, chorizo,
+papas francesas y salsas especiales.
+</p>
+
+<br>
+
+<a href="#" class="btn">
+Pedir Ahora
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="galeria" id="galeria">
+
+<h2 class="section-title">
+Galería
+</h2>
+
+<div class="galeria-grid">
+
+<img src="pollo-asado.jpg">
+<img src="broaster.jpg">
+<img src="carnes.jpg">
+<img src="tabla-mixta.jpg">
+
+</div>
+
+</section>
+
+<section class="contacto" id="contacto">
+
+<h2>Visítanos</h2>
+
+<p>Chía - Cundinamarca</p>
+
+<p>Domicilios y pedidos especiales</p>
+
+<a
+class="whatsapp"
+href="https://wa.me/573000000000">
+
+WhatsApp
+
+</a>
+
+</section>
+
+<footer>
+
+<p>
+© 2026 Comi Broaster & Asado
+</p>
+
+</footer>
+
+<a
+class="flotante"
+href="https://wa.me/573000000000">
+
+✆
+
+</a>
+
+</body>
+</html>
